@@ -66,25 +66,32 @@
     <link rel="apple-touch-icon" href="images/favicon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Hammersmith+One&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@600;700&family=Hammersmith+One&display=swap" rel="stylesheet">
     <!-- 共通CSS -->
     <link rel="stylesheet" href="css/style.css">
     <!-- ページ固有CSS -->
     <style>
-        /* ===== ヒーローセクション ===== */
+        /* ===== ヒーローセクション（2027年度 新入塾生募集の案内） =====
+           見た目の正: 統合塾運営エージェントの試作品（HeroCenter / HeroCenterPhone / HeroWinter）
+           季節の切り替えは data-season 属性（スクリプトの HERO_SEASONS）。
+           何も付かない夏・秋は「舞うものと添える絵なし・色は春の版」。 */
         .hero {
+            --hero-ov1: rgba(35, 41, 81, 0.62);
+            --hero-ov2: rgba(26, 31, 58, 0.6);
+            --hero-accent: #ffd8ca;
             background: linear-gradient(180deg, var(--brand) 0%, #1a1f3a 100%);
-            color: white;
+            color: #ffffff;
             padding: 0;
             text-align: center;
             margin-top: 52px;
             position: relative;
             height: 450px;
             overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
+        }
+
+        .hero[data-season="winter"] {
+            --hero-ov1: rgba(35, 41, 81, 0.66);
+            --hero-accent: #dcebff;
         }
 
         .hero::before {
@@ -97,7 +104,6 @@
             background-image: url('images/home/hero1.png');
             background-size: cover;
             background-position: center bottom;
-            opacity: 1;
             z-index: 0;
         }
 
@@ -108,71 +114,284 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: linear-gradient(180deg, rgba(35, 41, 81, 0.5) 0%, rgba(26, 31, 58, 0.45) 100%);
+            background: linear-gradient(180deg, var(--hero-ov1), var(--hero-ov2));
             z-index: 0;
         }
 
-        .hero-content-wrapper {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: space-between;
-            gap: clamp(15px, 4vh, 30px);
-            height: 70%;
-            max-height: 320px;
-            position: relative;
+        /* 舞うもの（桜・雪）を入れる層 */
+        .hero-fx {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .hero-pt {
+            position: absolute;
+            top: 0;
+            animation-name: hero-fall;
+            animation-timing-function: linear;
+            animation-iteration-count: infinite;
+        }
+
+        .hero-sn {
+            position: absolute;
+            top: -14px;
+            border-radius: 50%;
+            background: #ffffff;
+            opacity: 0.85;
+            animation-timing-function: linear;
+            animation-iteration-count: infinite;
+        }
+
+        .hero-sn-a { animation-name: hero-snow-a; }
+        .hero-sn-b { animation-name: hero-snow-b; }
+
+        @keyframes hero-fall {
+            0% { transform: translate(0, -40px) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.9; }
+            90% { opacity: 0.9; }
+            100% { transform: translate(-90px, 520px) rotate(300deg); opacity: 0; }
+        }
+
+        @keyframes hero-snow-a {
+            0% { transform: translate(0, 0); }
+            50% { transform: translate(18px, 250px); }
+            100% { transform: translate(-6px, 500px); }
+        }
+
+        @keyframes hero-snow-b {
+            0% { transform: translate(0, 0); }
+            50% { transform: translate(-16px, 250px); }
+            100% { transform: translate(8px, 500px); }
+        }
+
+        @keyframes hero-rise {
+            from { opacity: 0.3; transform: translateY(18px); }
+            to { opacity: 1; transform: none; }
+        }
+
+        .hero-r1 { animation: hero-rise 0.9s 0.2s both; }
+        .hero-r2 { animation: hero-rise 0.9s 0.7s both; }
+        .hero-r3 { animation: hero-rise 0.9s 1.2s both; }
+        .hero-r4 { animation: hero-rise 0.9s 1.7s both; }
+
+        .hero-logo {
+            position: absolute;
+            left: 40px;
+            top: 18px;
+            width: 150px;
+            height: 107px;
             z-index: 2;
         }
 
-        .hero-subtitle {
-            position: relative;
-            font-size: 15px;
-            letter-spacing: 0.05em;
-            white-space: nowrap;
-            margin: 0;
-            flex-shrink: 0;
-        }
-
-        .section-subtitle {
-            font-size: 14px;
-        }
-
-        .section-title {
-            font-size: 32px;
-        }
-
-        .hero-logo-bg {
-            position: relative;
-            width: 65vw;
-            max-width: 280px;
-            min-width: 180px;
-            height: auto;
-            object-fit: contain;
+        /* 雪だるま（冬のみ表示） */
+        .hero-snowman {
+            display: none;
+            position: absolute;
+            right: 86px;
+            bottom: -4px;
+            width: 104px;
+            height: 130px;
             z-index: 1;
-            margin: 0;
-            flex-shrink: 1;
         }
 
-        .cta-button {
-            position: relative;
-            display: inline-block;
-            background: var(--accent);
-            color: white;
-            padding: 11px 26px;
-            text-decoration: none;
-            border-radius: 30px;
-            font-weight: bold;
-            font-size: 14px;
-            transition: transform 0.3s, box-shadow 0.3s;
-            box-shadow: 0 4px 12px rgba(225, 29, 47, 0.3);
+        .hero[data-season="winter"] .hero-snowman {
+            display: block;
+        }
+
+        .hero-main {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            line-height: normal;
+        }
+
+        .hero-year {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: 'Noto Serif JP', 'Hiragino Mincho ProN', 'Yu Mincho', serif;
+            font-weight: 600;
+            font-size: 24px;
+            letter-spacing: 0.2em;
+            color: #ffffff;
+        }
+
+        /* 「2027年度」の両側に添える絵（春＝桜・冬＝雪の結晶・夏秋＝なし） */
+        .hero-orn-sakura,
+        .hero-orn-flake {
+            display: none;
+        }
+
+        .hero-orn-sakura {
+            width: 22px;
+            height: 21px;
+        }
+
+        .hero-orn-flake {
+            width: 1em;
+            height: 1em;
+        }
+
+        .hero[data-season="spring"] .hero-orn-sakura,
+        .hero[data-season="winter"] .hero-orn-flake {
+            display: block;
+        }
+
+        .hero-title {
+            margin: 9px 0 0;
+            font-family: 'Noto Serif JP', 'Hiragino Mincho ProN', 'Yu Mincho', serif;
+            font-weight: 700;
+            font-size: 72px;
+            letter-spacing: 0.14em;
+            line-height: 1.25;
+            color: #ffffff;
             white-space: nowrap;
-            margin: 0;
-            flex-shrink: 0;
         }
 
-        .cta-button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 16px rgba(225, 29, 47, 0.4);
+        .hero-first {
+            margin-top: 22px;
+            display: flex;
+            align-items: center;
+            gap: 19px;
+        }
+
+        .hero-first-line {
+            width: 65px;
+            height: 1px;
+            background: var(--hero-accent);
+        }
+
+        .hero-first-text {
+            font-family: 'Noto Serif JP', 'Hiragino Mincho ProN', 'Yu Mincho', serif;
+            font-weight: 700;
+            font-size: 32px;
+            letter-spacing: 0.34em;
+            padding-left: 0.34em;
+            color: var(--hero-accent);
+            line-height: 1.2;
+        }
+
+        .hero-target {
+            margin-top: 12px;
+            font-size: 15px;
+            letter-spacing: 0.08em;
+            color: #ffffff;
+        }
+
+        .hero-buttons {
+            margin-top: 30px;
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .hero-btn {
+            display: inline-block;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            padding: 14px 32px;
+            border-radius: 30px;
+        }
+
+        .hero-btn:hover {
+            opacity: 0.8;
+        }
+
+        .hero-btn-white {
+            background: #ffffff;
+            color: #232951;
+        }
+
+        .hero-btn-red {
+            background: #E11D2F;
+            color: #ffffff;
+        }
+
+        /* スマートフォン幅（試作品 390px） */
+        @media (max-width: 767px) {
+            .hero {
+                height: 470px;
+            }
+
+            .hero-logo {
+                left: 50%;
+                margin-left: -60px;
+                top: 14px;
+                width: 120px;
+                height: 86px;
+            }
+
+            .hero-snowman {
+                right: 10px;
+                bottom: -3px;
+                width: 52px;
+                height: 65px;
+            }
+
+            .hero-main {
+                inset: auto;
+                left: 0;
+                right: 0;
+                top: 96px;
+                bottom: 0;
+                padding: 0 16px;
+            }
+
+            .hero-year {
+                font-size: 17px;
+            }
+
+            .hero-orn-sakura {
+                width: 15px;
+                height: 14px;
+            }
+
+            .hero-title {
+                margin-top: 5px;
+                font-size: 40px;
+            }
+
+            .hero-first {
+                margin-top: 12px;
+                gap: 14px;
+            }
+
+            .hero-first-line {
+                width: 36px;
+            }
+
+            .hero-first-text {
+                font-size: 23px;
+            }
+
+            .hero-target {
+                font-size: 13px;
+            }
+
+            .hero-buttons {
+                margin-top: 17px;
+            }
+        }
+
+        /* 端末の「動きを減らす」設定：文字は動かさず、舞うもの（桜・雪）は出さない */
+        @media (prefers-reduced-motion: reduce) {
+            .hero-r1, .hero-r2, .hero-r3, .hero-r4 {
+                animation: none;
+            }
+
+            .hero-fx {
+                display: none;
+            }
         }
 
         /* ===== お知らせバー ===== */
@@ -710,10 +929,6 @@
                 margin-bottom: 24px;
             }
 
-            .cta-button {
-                font-size: 15px;
-            }
-
             /* Voiceセクション */
             .voice-title {
                 font-size: 18px;
@@ -731,11 +946,6 @@
             .map-button,
             .detail-button {
                 font-size: 15px;
-            }
-
-            /* ヒーロー・セクションサブタイトル */
-            .hero-subtitle {
-                font-size: 16px;
             }
 
             .section-title {
@@ -763,36 +973,11 @@
 
         /* ===== デスクトップ用（ページ固有） ===== */
         @media (min-width: 1200px) {
-            .hero {
-                height: max(500px, 70vh);
-            }
-
-            .hero-content-wrapper {
-                height: 80%;
-                max-height: 400px;
-                gap: clamp(20px, 5vh, 40px);
-            }
-
-            .hero-subtitle {
-                font-size: 17px;
-            }
-
             .section-title {
                 font-size: 36px;
             }
 
             .section-subtitle {
-                font-size: 16px;
-            }
-
-            .hero-logo-bg {
-                width: 50vw;
-                max-width: 400px;
-                min-width: 280px;
-            }
-
-            .cta-button {
-                padding: 13px 30px;
                 font-size: 16px;
             }
 
@@ -927,20 +1112,131 @@
         </nav>
     </div>
 
-    <!-- Hero -->
-    <section class="hero">
-        <div class="hero-content-wrapper">
-            <div class="hero-subtitle">独り立ちの翼を育む</div>
-            <img src="images/logo_1b.png" alt="つばめ学習舎" class="hero-logo-bg">
-            <a href="contact.html" class="cta-button">体験入会・お問い合わせ</a>
+    <!-- Hero：2027年度 新入塾生募集の案内
+         演出（桜・雪・雪だるま・添える絵・「先着順」の色）は季節で切り替わる。
+         季節の定義は、このページ末尾のスクリプトの HERO_SEASONS に1か所にまとめてある。 -->
+    <section class="hero" id="hero">
+        <div class="hero-fx" id="heroFx" aria-hidden="true"></div>
+        <img src="images/logo_1b.png" alt="つばめ学習舎" class="hero-logo">
+        <svg class="hero-snowman" viewBox="0 0 120 150" aria-hidden="true">
+            <ellipse cx="60" cy="143" rx="50" ry="6" fill="rgba(255,255,255,.35)"/>
+            <circle cx="60" cy="100" r="42" fill="#fff"/><circle cx="60" cy="46" r="28" fill="#fff"/>
+            <path d="M22 84L4 66M98 84l18-18M8 70l-2-9M112 70l2-9" stroke="#5b4636" stroke-width="3" stroke-linecap="round" fill="none"/>
+            <circle cx="50" cy="40" r="3" fill="#232951"/><circle cx="70" cy="40" r="3" fill="#232951"/>
+            <path d="M60 47l18 5-18 3z" fill="#f08a3c"/>
+            <path d="M49 57q11 8 22 0" stroke="#232951" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <path d="M36 64q24 12 48 0l2 9q-26 12-52 0z" fill="#E11D2F"/><path d="M74 70l10 26-10 3-7-25z" fill="#E11D2F"/>
+            <circle cx="60" cy="92" r="3" fill="#232951"/><circle cx="60" cy="108" r="3" fill="#232951"/>
+            <path d="M38 22h44l-5-20H43z" fill="#232951"/><rect x="32" y="20" width="56" height="6" rx="3" fill="#232951"/>
+        </svg>
+        <div class="hero-main">
+            <div class="hero-year hero-r1">
+                <img src="images/sakura.png" alt="" class="hero-orn-sakura">
+                <svg class="hero-orn-flake" viewBox="-12 -12 24 24" aria-hidden="true"><g stroke="#fff" stroke-width="1.6" stroke-linecap="round" fill="none"><g transform="rotate(0)"><path d="M0 0V-10M0 -6l-3 -3M0 -6l3 -3"/></g><g transform="rotate(60)"><path d="M0 0V-10M0 -6l-3 -3M0 -6l3 -3"/></g><g transform="rotate(120)"><path d="M0 0V-10M0 -6l-3 -3M0 -6l3 -3"/></g><g transform="rotate(180)"><path d="M0 0V-10M0 -6l-3 -3M0 -6l3 -3"/></g><g transform="rotate(240)"><path d="M0 0V-10M0 -6l-3 -3M0 -6l3 -3"/></g><g transform="rotate(300)"><path d="M0 0V-10M0 -6l-3 -3M0 -6l3 -3"/></g></g></svg>
+                <span>2027年度</span>
+                <img src="images/sakura.png" alt="" class="hero-orn-sakura">
+                <svg class="hero-orn-flake" viewBox="-12 -12 24 24" aria-hidden="true"><g stroke="#fff" stroke-width="1.6" stroke-linecap="round" fill="none"><g transform="rotate(0)"><path d="M0 0V-10M0 -6l-3 -3M0 -6l3 -3"/></g><g transform="rotate(60)"><path d="M0 0V-10M0 -6l-3 -3M0 -6l3 -3"/></g><g transform="rotate(120)"><path d="M0 0V-10M0 -6l-3 -3M0 -6l3 -3"/></g><g transform="rotate(180)"><path d="M0 0V-10M0 -6l-3 -3M0 -6l3 -3"/></g><g transform="rotate(240)"><path d="M0 0V-10M0 -6l-3 -3M0 -6l3 -3"/></g><g transform="rotate(300)"><path d="M0 0V-10M0 -6l-3 -3M0 -6l3 -3"/></g></g></svg>
+            </div>
+            <h2 class="hero-title hero-r2">新入塾生募集中</h2>
+            <div class="hero-first hero-r3">
+                <div class="hero-first-line"></div>
+                <div class="hero-first-text">先着順</div>
+                <div class="hero-first-line"></div>
+            </div>
+            <div class="hero-target hero-r3">新中学3年生から新高校3年生・既卒生</div>
+            <div class="hero-buttons hero-r4">
+                <a href="admission.html" class="hero-btn hero-btn-white">募集の詳細を見る</a>
+                <a href="contact.html" class="hero-btn hero-btn-red">体験入会・お問い合わせ</a>
+            </div>
         </div>
     </section>
+    <script>
+    // ===== ヒーローの季節の演出 =====
+    // 季節の定義はここ1か所。夏・秋は未決のため、舞うものと添える絵は出さない（文字とボタンだけ）。
+    // 夏・秋の演出を決めたら、particles と、css の .hero[data-season="…"] を足す。
+    // 確認用: ページの場所の末尾に #season-winter / #season-spring / #season-summer / #season-autumn を付けるとその季節の見た目になる。
+    (function() {
+        var HERO_SEASONS = {
+            winter: { months: [12, 1, 2], particles: 'snow' },
+            spring: { months: [3, 4, 5], particles: 'sakura' },
+            summer: { months: [6, 7, 8], particles: null },
+            autumn: { months: [9, 10, 11], particles: null }
+        };
+        // 桜: [左(%), 幅(px), 高さ(px), 開始のずれ(s), 1回の長さ(s)]
+        var SAKURA = [
+            [8, 18, 17, 0, 9], [19, 12, 11, -3, 11], [31, 16, 15, -6, 10], [44, 11, 10, -1.5, 12],
+            [57, 17, 16, -4.5, 9.5], [68, 13, 12, -7, 11.5], [80, 19, 18, -2.5, 10.5], [92, 12, 11, -5.5, 12.5],
+            [99, 15, 14, -8, 10]
+        ];
+        // 雪: [左(%), 大きさ(px), 1回の長さ(s), 開始のずれ(s), 揺れの向き(a/b)]
+        var SNOW_PC = [
+            [32.7, 5, 11.2, -0.8, 'a'], [36.8, 4, 15.3, -3.4, 'a'], [43.5, 4, 9.9, -8.8, 'a'], [82.0, 4, 15.6, -10.1, 'a'],
+            [57.6, 7, 8.4, -3.5, 'a'], [29.4, 5, 12.3, -9.1, 'a'], [11.1, 9, 13.1, -6.0, 'a'], [56.3, 9, 9.6, -10.9, 'b'],
+            [77.2, 7, 12.7, -7.3, 'b'], [25.3, 5, 13.6, -3.9, 'b'], [52.5, 6, 13.8, -4.6, 'a'], [12.6, 7, 9.3, -5.5, 'b'],
+            [42.3, 11, 8.6, -8.9, 'b'], [34.3, 6, 12.8, -9.3, 'b'], [7.7, 4, 15.6, -7.6, 'a'], [6.9, 11, 10.5, -9.2, 'b'],
+            [28.9, 7, 15.1, -5.6, 'b'], [35.8, 9, 8.9, -0.9, 'b'], [13.7, 5, 11.2, -14.7, 'b'], [8.9, 7, 11.2, -4.4, 'a'],
+            [81.3, 9, 10.2, -6.6, 'b'], [67.9, 7, 15.7, -2.4, 'a'], [15.8, 11, 9.9, -7.8, 'a'], [26.7, 4, 9.2, -8.6, 'b'],
+            [94.4, 11, 14.9, -15.2, 'a'], [45.8, 11, 14.4, -6.3, 'b'], [39.6, 7, 13.1, -1.0, 'a'], [97.5, 7, 9.3, -5.4, 'a'],
+            [11.0, 9, 9.2, -1.6, 'b'], [61.1, 4, 15.0, -9.8, 'a'], [63.2, 6, 12.8, -7.6, 'a'], [84.2, 7, 11.8, -5.0, 'a'],
+            [11.0, 6, 13.9, -7.7, 'a'], [51.6, 5, 15.6, -8.5, 'a']
+        ];
+        var SNOW_SP = [
+            [68.6, 4, 14.1, -4.8, 'a'], [69.2, 6, 12.1, -14.5, 'b'], [76.6, 9, 12.3, -8.0, 'a'], [61.1, 5, 14.4, -13.1, 'a'],
+            [20.6, 7, 10.8, -0.5, 'a'], [78.4, 7, 10.1, -11.1, 'b'], [44.8, 11, 15.9, -15.3, 'b'], [8.9, 4, 9.8, -3.1, 'a'],
+            [48.3, 9, 14.7, -7.7, 'b'], [79.4, 4, 14.7, -1.9, 'b'], [77.7, 5, 11.8, -2.9, 'b'], [9.5, 11, 11.2, -6.4, 'a'],
+            [72.0, 5, 15.9, -0.4, 'b'], [80.0, 5, 12.9, -9.5, 'b'], [65.4, 6, 9.2, -8.8, 'a'], [2.4, 11, 13.2, -8.4, 'a'],
+            [43.5, 5, 14.6, -3.4, 'b'], [21.9, 9, 9.9, -9.4, 'b'], [54.3, 5, 8.5, -11.8, 'b'], [65.9, 9, 11.4, -14.7, 'a']
+        ];
+
+        var hero = document.getElementById('hero');
+        var fx = document.getElementById('heroFx');
+        if (!hero || !fx) return;
+
+        function seasonOf(date) {
+            var m = date.getMonth() + 1;
+            for (var name in HERO_SEASONS) {
+                if (HERO_SEASONS[name].months.indexOf(m) !== -1) return name;
+            }
+            return null;
+        }
+
+        function apply() {
+            var name = null;
+            var h = /^#season-(\w+)$/.exec(location.hash);
+            if (h && HERO_SEASONS[h[1]]) name = h[1];
+            if (!name) name = seasonOf(new Date());
+            if (name) hero.setAttribute('data-season', name);
+            else hero.removeAttribute('data-season');
+
+            fx.innerHTML = '';
+            var kind = name ? HERO_SEASONS[name].particles : null;
+            var html = '';
+            var i, d;
+            if (kind === 'sakura') {
+                for (i = 0; i < SAKURA.length; i++) {
+                    d = SAKURA[i];
+                    html += '<img class="hero-pt" src="images/sakura.png" alt="" style="left:' + d[0] + '%;width:' + d[1] + 'px;height:' + d[2] + 'px;animation-delay:' + d[3] + 's;animation-duration:' + d[4] + 's">';
+                }
+            } else if (kind === 'snow') {
+                var list = window.matchMedia('(max-width: 767px)').matches ? SNOW_SP : SNOW_PC;
+                for (i = 0; i < list.length; i++) {
+                    d = list[i];
+                    html += '<i class="hero-sn hero-sn-' + d[4] + '" style="left:' + d[0] + '%;width:' + d[1] + 'px;height:' + d[1] + 'px;animation-duration:' + d[2] + 's;animation-delay:' + d[3] + 's"></i>';
+                }
+            }
+            fx.innerHTML = html;
+        }
+
+        apply();
+        window.addEventListener('hashchange', apply);
+    })();
+    </script>
 
     <!-- ============================================
         お知らせバー
-        - 現在表示中：【パターンB】募集終了版（常時表示）
-        - 非表示で保管中：【パターンA】募集案内版（来年度の募集開始時に切替予定）
-        - 切替方法：使いたい方のコメントを外し、もう一方をコメントアウトする
+        - 現在：表示しない（2026-12-04〜。募集の案内は上のヒーローが担う）
+        - 保管中：【パターンA】募集案内版・【パターンB】募集終了版（どちらもコメントの中）
+        - 戻し方：使いたい方のコメントを外し、下の JS の「お知らせバー表示制御」も戻す
         ============================================ -->
 
     <!-- 【パターンA】募集案内版（来年度用に保管。表示期間：毎年 2/1〜5/15、JSで期間制御） -->
@@ -961,7 +1257,8 @@
     </div>
     -->
 
-    <!-- 【パターンB】募集終了版（現在表示中・常時表示） -->
+    <!-- 【パターンB】募集終了版（保管中。2026年度の募集終了の表示。常時表示で使っていた） -->
+    <!--
     <div class="announcement-bar" id="announcementBar">
         <div class="announcement-bar-inner">
             <span class="announcement-bar-text"><span class="sakura-icon"></span> 2026年度 新規入会について <span class="sakura-icon"></span></span>
@@ -975,6 +1272,7 @@
             </div>
         </div>
     </div>
+    -->
 
     <!-- Feature Section -->
     <section class="bg-white">
@@ -1199,12 +1497,14 @@
             });
         });
         // お知らせバー表示制御
-        // 現在：常時表示（パターンB：募集終了版）
-        // 来年度切替時：下のコメントアウト部分（期間制御版）に戻す
+        // 現在：表示しない（2026-12-04〜。お知らせバーのHTMLを両方コメントアウトしている）
+        // パターンB（募集終了版・常時表示）に戻す場合は、次のコメントを外す:
+        /*
         (function() {
             var bar = document.getElementById('announcementBar');
             if (bar) bar.classList.add('is-visible');
         })();
+        */
 
         /*
         // 【保管】期間制御版（パターンA（表示期間：毎年 2/1〜5/15、JSで期間制御）募集案内版を使用時に有効化）
