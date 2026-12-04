@@ -67,4 +67,10 @@
     <loc>https://swallow-base.com/contact.html</loc>
     <priority>0.9</priority>
   </url>
+  
+  <!-- 新入塾生募集 -->
+  <url>
+    <loc>https://swallow-base.com/admission.html</loc>
+    <priority>0.9</priority>
+  </url>
 </urlset>
