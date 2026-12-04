@@ -763,6 +763,21 @@ footer {
     }
 }
 
+/* 上部メニューが 8 項目になったため、1024〜1199px では間隔と文字を詰めて 1 行に収める */
+@media (min-width: 1024px) and (max-width: 1199px) {
+    .desktop-nav ul {
+        gap: 14px;
+    }
+
+    .desktop-nav a {
+        font-size: 13px;
+    }
+
+    .desktop-cta {
+        padding: 10px 14px;
+    }
+}
+
 /* ===== 大画面用スタイル（1200px〜） ===== */
 @media (min-width: 1200px) {
     .page-hero {
