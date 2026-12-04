@@ -83,10 +83,18 @@
             color: #ffffff;
             padding: 0;
             text-align: center;
-            margin-top: 52px;
+            /* 固定ヘッダーの高さ（スマートフォン 60px・768px以上 74px）に合わせ、
+               区画の高さ全体（450px / 470px）が見えるようにする */
+            margin-top: 60px;
             position: relative;
             height: 450px;
             overflow: hidden;
+        }
+
+        @media (min-width: 768px) {
+            .hero {
+                margin-top: 74px;
+            }
         }
 
         .hero[data-season="winter"] {
