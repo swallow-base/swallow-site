@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZCRJ2H8T9G"></script>
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-ZCRJ2H8T9G');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>新入塾生募集｜つばめ学習舎</title>
+    <meta name="description" content="つばめ学習舎の2027年度 新入塾生募集のご案内。新中学3年生から新高校3年生・既卒生を募集しています。応募枠は限られており、先着順です。飯田高校から徒歩1分、中高生のためのコーチング型学習塾。">
+    <!-- OGP（SNSシェア用） -->
+    <meta property="og:title" content="新入塾生募集｜つばめ学習舎">
+    <meta property="og:description" content="つばめ学習舎の2027年度 新入塾生募集のご案内。新中学3年生から新高校3年生・既卒生を募集しています。応募枠は限られており、先着順です。">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://swallow-base.com/admission.html">
+    <meta property="og:image" content="https://swallow-base.com/images/ogp-default.jpg">
+    <meta property="og:site_name" content="つばめ学習舎">
+    <meta name="twitter:card" content="summary_large_image">
+    <!-- ファビコン -->
+    <link rel="icon" href="images/favicon.ico" type="image/x-icon">
+    <link rel="apple-touch-icon" href="images/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@600;700&family=Hammersmith+One&display=swap" rel="stylesheet">
+    <!-- 共通CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <!-- ページ固有CSS -->
+    <style>
+        /* 見た目の正: 統合塾運営エージェントの試作品 Admission.dc.html（パソコン幅 1280px）。
+           スマートフォン幅は試作品が無いため、既存のページの切り替え（768px）に合わせている。 */
+        .adm-serif {
+            font-family: 'Noto Serif JP', 'Hiragino Mincho ProN', 'Yu Mincho', serif;
+        }
+
+        .adm-link {
+            color: #3b3633;
+            text-underline-offset: 4px;
+        }
+
+        .adm-link:hover {
+            color: #8a3a50;
+        }
+
+        .adm-text {
+            font-size: 15px;
+            line-height: 1.9;
+            text-align: center;
+            margin: 0;
+        }
+
+        .adm-sp-br {
+            display: inline;
+        }
+
+        .adm-pc-space {
+            display: none;
+        }
+
+        .adm-cta {
+            display: inline-block;
+            background: #E11D2F;
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            padding: 15px 36px;
+            border-radius: 30px;
+        }
+
+        .adm-cta:hover {
+            opacity: 0.8;
+        }
+
+        .adm-inner {
+            max-width: 760px;
+            margin: 0 auto;
+        }
+
+        .adm-section {
+            padding: 60px 20px;
+        }
+
+        /* ===== 題と先着順 ===== */
+        .adm-lead {
+            color: #3b3633;
+            padding: 0;
+        }
+
+        .adm-lead-body {
+            padding: 56px 20px 48px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .adm-lead-title {
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            font-weight: 700;
+            font-size: 26px;
+            letter-spacing: 0.1em;
+            line-height: 1.3;
+            text-align: center;
+        }
+
+        .adm-lead-title img {
+            flex: none;
+            width: 28px;
+            height: 26px;
+        }
+
+        .adm-lead-title span {
+            white-space: nowrap;
+        }
+
+        .adm-first {
+            margin-top: 22px;
+            font-weight: 700;
+            font-size: 32px;
+            letter-spacing: 0.3em;
+            line-height: 1.4;
+            color: #8f2f4c;
+            padding: 0 0.2em 0 0.5em;
+            background: linear-gradient(transparent 62%, #ffd8ca 62%);
+            white-space: nowrap;
+        }
+
+        .adm-lead .adm-text {
+            margin-top: 16px;
+        }
+
+        .adm-lead .adm-cta {
+            margin-top: 28px;
+        }
+
+        .adm-lead-note {
+            margin: 12px 0 0;
+            font-size: 13px;
+            color: #5a524e;
+            text-align: center;
+        }
+
+        .adm-stripe {
+            height: 10px;
+            background: repeating-linear-gradient(-45deg, #ffd8ca, #ffd8ca 10px, #ffffff 10px, #ffffff 20px);
+        }
+
+        /* ===== 募集している学年 ===== */
+        .adm-grades {
+            margin-top: 36px;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            row-gap: 14px;
+        }
+
+        .adm-grades-spacer {
+            display: none;
+        }
+
+        .adm-bracket {
+            order: 3;
+            grid-column: 1 / -1;
+            height: 16px;
+            margin: 20px 18px 0;
+            border: 1px solid #c9788e;
+            border-bottom: none;
+            position: relative;
+        }
+
+        .adm-bracket span {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            transform: translate(-50%, -55%);
+            background: #f5f5ef;
+            padding: 0 12px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #a23f5c;
+            letter-spacing: 0.08em;
+            white-space: nowrap;
+            line-height: 1.2;
+        }
+
+        .adm-grade {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* スマートフォン幅：2列×2段。括弧は高校1年生・2年生の段の上に掛ける */
+        .adm-grade-1 { order: 1; }
+        .adm-grade-2 { order: 2; }
+        .adm-grade-3 { order: 4; }
+        .adm-grade-4 { order: 5; }
+
+        .adm-grade-name {
+            font-weight: 700;
+            font-size: 26px;
+            letter-spacing: 0.06em;
+            line-height: 1.3;
+            color: #3b3633;
+        }
+
+        .adm-grade-next {
+            font-size: 13px;
+            color: #5a524e;
+            line-height: 1.4;
+        }
+
+        .adm-grade-next b {
+            color: #3b3633;
+            font-weight: 700;
+        }
+
+        .adm-others {
+            margin-top: 40px;
+            padding-top: 24px;
+            border-top: 1px solid #c9c9bd;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            row-gap: 6px;
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        .adm-others > div {
+            text-align: center;
+        }
+
+        .adm-others-label {
+            font-weight: 700;
+            color: #232951;
+            margin-right: 14px;
+        }
+
+        /* ===== 集団授業について ===== */
+        .adm-facts {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            row-gap: 24px;
+        }
+
+        .adm-fact {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .adm-fact-main {
+            font-size: 22px;
+            font-weight: 700;
+            color: #232951;
+            line-height: 1.3;
+        }
+
+        .adm-fact-sub {
+            font-size: 13px;
+            color: #555555;
+            line-height: 1.4;
+        }
+
+        .adm-facts-text {
+            margin-top: 32px;
+        }
+
+        .adm-facts-link {
+            margin-top: 14px;
+            font-weight: 700;
+        }
+
+        /* ===== 入会までの流れ ===== */
+        .adm-flow-wrap {
+            max-width: 840px;
+            margin: 0 auto;
+        }
+
+        .adm-flow {
+            margin-top: 8px;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            row-gap: 28px;
+            text-align: center;
+        }
+
+        .adm-step {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .adm-step-line {
+            display: none;
+        }
+
+        .adm-step-num {
+            width: 38px;
+            height: 38px;
+            border-radius: 19px;
+            background: #232951;
+            color: #ffffff;
+            font-family: 'Hammersmith One', sans-serif;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .adm-step-title {
+            margin-top: 10px;
+            font-size: 16px;
+            font-weight: 700;
+            color: #232951;
+        }
+
+        .adm-step-text {
+            margin: 8px 0 0;
+            padding: 0 12px;
+            font-size: 13px;
+            line-height: 1.8;
+            color: #333333;
+        }
+
+        .adm-nowrap {
+            white-space: nowrap;
+        }
+
+        .adm-flow-note {
+            margin: 36px 0 0;
+            font-size: 14px;
+            line-height: 1.8;
+            text-align: center;
+            color: #8f2f4c;
+            font-weight: 700;
+        }
+
+        /* ===== 最後の問い合わせ ===== */
+        .adm-last {
+            padding: 56px 20px 64px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .adm-last .adm-cta {
+            margin-top: 24px;
+        }
+
+        /* ===== タブレット以上（768px〜）：パソコン幅の試作品の並び ===== */
+        @media (min-width: 768px) {
+            .adm-sp-br {
+                display: none;
+            }
+
+            .adm-pc-space {
+                display: inline;
+            }
+
+            .adm-lead-title {
+                gap: 18px;
+                font-size: 36px;
+            }
+
+            .adm-lead-title span {
+                white-space: nowrap;
+            }
+
+            .adm-grades {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+                row-gap: 4px;
+            }
+
+            .adm-grades-spacer {
+                display: block;
+                grid-column: 1 / span 2;
+                height: 16px;
+                order: 0;
+            }
+
+            .adm-bracket {
+                order: 0;
+                grid-column: 3 / span 2;
+                margin: 0 18px;
+            }
+
+            .adm-grade-1, .adm-grade-2, .adm-grade-3, .adm-grade-4 {
+                order: 0;
+            }
+
+            .adm-others {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                column-gap: 40px;
+            }
+
+            .adm-facts {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+                row-gap: 0;
+            }
+
+            .adm-flow {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+                row-gap: 0;
+            }
+
+            .adm-step-line {
+                display: block;
+                position: absolute;
+                left: calc(50% + 26px);
+                right: calc(-50% + 26px);
+                top: 19px;
+                height: 1px;
+                background: #232951;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ========== 共通：ヘッダー ========== -->
+    <header>
+        <div class="header-content">
+            <a href="index.html" class="logo">
+                <img src="images/logo_3.png" alt="つばめ学習舎">
+                <span>つばめ学習舎</span>
+            </a>
+            <button class="menu-toggle" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <nav class="desktop-nav">
+                <ul>
+                    <li><a href="index.html">ホーム</a></li>
+                    <li class="has-dropdown">
+                        <a href="programs.html">プログラム</a>
+                        <ul class="dropdown">
+                            <li><a href="programs.html">プログラム一覧</a></li>
+                            <li><a href="programs/coaching.html">コーチング</a></li>
+                            <li><a href="programs/lecture.html">集団指導・個別指導</a></li>
+                            <li><a href="programs/itsudemo.html">LINE質問 いつでもつばめ</a></li>
+                            <li><a href="programs/sparta.html">スパルタ・プログラム</a></li>
+                            <li><a href="programs/hitoritabi.html">ひとり旅プロジェクト</a></li>
+                            <li><a href="programs/ronin.html">つばめ既卒生プラン</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="course.html">受講プラン</a></li>
+                    <li><a href="about.html">つばめ学習舎とは</a></li>
+                    <li><a href="facility.html">校舎紹介</a></li>
+                    <li><a href="voice.html">卒業生の声</a></li>
+                    <li><a href="contact.html" class="desktop-cta">体験入会・お問い合わせ</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ========== 共通：モバイルメニュー ========== -->
+    <div class="menu-overlay" id="menuOverlay" onclick="toggleMenu()"></div>
+    <div class="mobile-menu" id="mobileMenu">
+        <button class="close-menu" onclick="toggleMenu()">×</button>
+        <nav>
+            <ul>
+                <li><a href="index.html" onclick="toggleMenu()">ホーム</a></li>
+                <li class="has-submenu">
+                    <a href="javascript:void(0)" onclick="toggleSubmenu(event)">プログラム</a>
+                    <ul class="submenu">
+                        <li><a href="programs.html" onclick="toggleMenu()">プログラム一覧</a></li>
+                        <li><a href="programs/coaching.html" onclick="toggleMenu()">コーチング</a></li>
+                        <li><a href="programs/lecture.html" onclick="toggleMenu()">集団指導・個別指導</a></li>
+                        <li><a href="programs/itsudemo.html" onclick="toggleMenu()">LINE質問 いつでもつばめ</a></li>
+                        <li><a href="programs/sparta.html" onclick="toggleMenu()">スパルタ・プログラム</a></li>
+                        <li><a href="programs/hitoritabi.html" onclick="toggleMenu()">ひとり旅プロジェクト</a></li>
+                        <li><a href="programs/ronin.html" onclick="toggleMenu()">つばめ既卒生プラン</a></li>
+                    </ul>
+                </li>
+                <li><a href="course.html" onclick="toggleMenu()">受講プラン</a></li>
+                <li><a href="about.html" onclick="toggleMenu()">つばめ学習舎とは</a></li>
+                <li><a href="facility.html" onclick="toggleMenu()">校舎紹介</a></li>
+                <li><a href="voice.html" onclick="toggleMenu()">卒業生の声</a></li>
+                <li><a href="contact.html" onclick="toggleMenu()">体験入会・お問い合わせ</a></li>
+            </ul>
+        </nav>
+    </div>
+
+
+    <!-- ========== ページ固有コンテンツ ========== -->
+
+    <!-- ヒーローセクション -->
+    <section class="page-hero">
+        <h1 class="section-title en-text">ADMISSION</h1>
+        <p class="section-subtitle">新入塾生募集</p>
+    </section>
+
+    <!-- 題と先着順 -->
+    <section class="adm-lead">
+        <div class="adm-lead-body">
+            <h2 class="adm-lead-title adm-serif"><img src="images/sakura.png" alt=""><span>2027年度<span class="adm-pc-space"> </span><br class="adm-sp-br">新入塾生募集中</span><img src="images/sakura.png" alt=""></h2>
+            <div class="adm-first adm-serif">先着順</div>
+            <p class="adm-text">お席に限りがあります。<br class="adm-sp-br">定員に達した学年から締め切ります。</p>
+            <a href="https://forms.gle/uSrhsoDvjEVomLoUA" target="_blank" rel="noopener" class="adm-cta">体験入会・お問い合わせ</a>
+            <p class="adm-lead-note">お問い合わせの時点で、<br class="adm-sp-br">入会を決めていなくて構いません。</p>
+        </div>
+        <div class="adm-stripe"></div>
+    </section>
+
+    <!-- 募集している学年 -->
+    <section class="bg-cream adm-section">
+        <div class="adm-inner">
+            <h2 class="section-heading">募集している学年</h2>
+            <p class="adm-text">集団授業は2027年度に始まります。<br class="adm-sp-br">いまの学年でご覧ください。</p>
+            <div class="adm-grades">
+                <div class="adm-grades-spacer"></div>
+                <div class="adm-bracket"><span>今年度も空きあり</span></div>
+                <div class="adm-grade adm-grade-1">
+                    <div class="adm-grade-name adm-serif">中学2年生</div>
+                    <div class="adm-grade-next">2027年度は <b>新中学3年生</b></div>
+                </div>
+                <div class="adm-grade adm-grade-2">
+                    <div class="adm-grade-name adm-serif">中学3年生</div>
+                    <div class="adm-grade-next">2027年度は <b>新高校1年生</b></div>
+                </div>
+                <div class="adm-grade adm-grade-3">
+                    <div class="adm-grade-name adm-serif">高校1年生</div>
+                    <div class="adm-grade-next">2027年度は <b>新高校2年生</b></div>
+                </div>
+                <div class="adm-grade adm-grade-4">
+                    <div class="adm-grade-name adm-serif">高校2年生</div>
+                    <div class="adm-grade-next">2027年度は <b>新高校3年生</b></div>
+                </div>
+            </div>
+            <div class="adm-others">
+                <div><span class="adm-others-label">既卒生</span>受付中（<a href="programs/ronin.html" class="adm-link">既卒生プランを見る</a>）</div>
+                <div><span class="adm-others-label">個別指導</span>ご相談ください</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 集団授業について -->
+    <section class="bg-white adm-section">
+        <div class="adm-inner">
+            <h2 class="section-heading">集団授業について</h2>
+            <div class="adm-facts">
+                <div class="adm-fact">
+                    <div class="adm-fact-main">1回80分</div>
+                    <div class="adm-fact-sub">授業の長さ</div>
+                </div>
+                <div class="adm-fact">
+                    <div class="adm-fact-main">週1回</div>
+                    <div class="adm-fact-sub">1講座につき月4回</div>
+                </div>
+                <div class="adm-fact">
+                    <div class="adm-fact-main">最大8名程度</div>
+                    <div class="adm-fact-sub">1クラスの人数</div>
+                </div>
+                <div class="adm-fact">
+                    <div class="adm-fact-main">平日の夕方</div>
+                    <div class="adm-fact-sub">おもな開講の時間帯</div>
+                </div>
+            </div>
+            <p class="adm-text adm-facts-text">科目は、中学生が全科目、<br class="adm-sp-br">高校生が英語・数学・国語などです。<br>授業のほかに、<br class="adm-sp-br">コーチングとLINEでの質問が、<br class="adm-sp-br">全員の基本コースに含まれます。</p>
+            <p class="adm-text adm-facts-link"><a href="course.html" class="adm-link">受講プランを見る</a></p>
+        </div>
+    </section>
+
+    <!-- 入会までの流れ -->
+    <section class="bg-cream adm-section">
+        <div class="adm-flow-wrap">
+            <div class="adm-inner"><h2 class="section-heading">入会までの流れ</h2></div>
+            <div class="adm-flow">
+                <div class="adm-step">
+                    <div class="adm-step-line"></div>
+                    <div class="adm-step-num">1</div>
+                    <div class="adm-step-title">お問い合わせ</div>
+                    <p class="adm-step-text">フォームからお送りください。体験するかどうかは、まだ決めていなくて構いません。</p>
+                </div>
+                <div class="adm-step">
+                    <div class="adm-step-line"></div>
+                    <div class="adm-step-num">2</div>
+                    <div class="adm-step-title">初回面談</div>
+                    <p class="adm-step-text">生徒・保護者・講師の三者で、学習の状況と目標を伺います。</p>
+                </div>
+                <div class="adm-step">
+                    <div class="adm-step-line"></div>
+                    <div class="adm-step-num">3</div>
+                    <div class="adm-step-title">体験入会</div>
+                    <p class="adm-step-text">授業4回と、コーチング・自習室・LINEでの質問を体験します。<span class="adm-nowrap">5,000円（税込）です。</span></p>
+                </div>
+                <div class="adm-step">
+                    <div class="adm-step-num">4</div>
+                    <div class="adm-step-title">本入会のご判断</div>
+                    <p class="adm-step-text">体験のあとに、ご家族でご検討ください。無理な勧誘はいたしません。</p>
+                </div>
+            </div>
+            <p class="adm-flow-note">先着順は、体験入会のお申し込みの順です。</p>
+        </div>
+    </section>
+
+    <!-- 最後の問い合わせ -->
+    <section class="bg-white adm-last">
+        <p class="adm-text">空きの状況は学年ごとに変わります。<br class="adm-sp-br">まずはお問い合わせください。</p>
+        <a href="https://forms.gle/uSrhsoDvjEVomLoUA" target="_blank" rel="noopener" class="adm-cta">体験入会・お問い合わせ</a>
+    </section>
+
+    <!-- ========== 共通：フッター ========== -->
+    <footer>
+        <div class="footer-content">
+            <nav class="footer-nav">
+                <ul>
+                    <li><a href="programs.html">プログラム</a></li>
+                    <li><a href="course.html">受講プラン</a></li>
+                    <li><a href="about.html">つばめ学習舎とは</a></li>
+                    <li><a href="voice.html">卒業生の声</a></li>
+                </ul>
+            </nav>
+            <div class="footer-info">
+                <strong>つばめ学習舎（合同会社つばめ）</strong><br>
+                〒395-0004<br>
+                長野県飯田市上郷黒田443-4 山本ビル2階
+            </div>
+            
+            <div class="copyright">© 2026 つばめ学習舎 / Swallow-Base</div>
+        </div>
+    </footer>
+
+    <!-- ========== 共通：フローティングCTA ========== -->
+    <div class="floating-cta">
+        <a href="https://forms.gle/uSrhsoDvjEVomLoUA" target="_blank" rel="noopener">体験入会・お問い合わせ</a>
+    </div>
+
+    <!-- 共通JS -->
+    <script src="js/script.js"></script>
+
+</body>
+</html>
