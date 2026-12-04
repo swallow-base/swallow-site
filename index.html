@@ -1275,25 +1275,23 @@
             </div>
         </div>
     </section>
+    <!-- 時期の定義（日付の範囲・名前・確認用の指定）は js/season.js の1か所。募集の詳細ページと共通 -->
+    <script src="js/season.js"></script>
     <script>
-    // ===== ヒーローの演出（日付の範囲で切り替える） =====
-    // 定義はここ1か所。ranges は [開始, 終了] を 月*100+日 で書く（例: 12/26 = 1226）。年またぎは範囲を2つに分ける。
-    //   snow    12/1〜12/25  雪と雪だるま
-    //   newyear 12/26〜1/10  年末年始（紙吹雪・鏡餅・門松・梅・金色の「先着順」）
-    //   exam    1/11〜3/15   受験期（小雪・絵馬・だるま・鉛筆・淡い金色）
-    //   sakura  3/16〜4/30   桜
-    //   none    5/1〜11/30   舞うものと添える絵なし（文字とボタンだけ。色は桜の版）
-    // 5月以降を月ごとの絵柄にする場合は、none の範囲を分け（例: 5月 若葉とこいのぼり・6月 雨とあじさい・
-    // 7月 七夕・8月 入道雲とひまわり・9月 月見・10月 紅葉・11月 いちょうの落ち葉）、
-    // particles の種類と、css の .hero[data-season="…"] を足す。
-    // 確認用: ページの場所の末尾に #season-snow / #season-newyear / #season-exam / #season-sakura / #season-none を付けるとその見た目になる。
+    // ===== ヒーローの演出 =====
+    // どの時期に何を出すか（日付の範囲）は js/season.js。ここでは時期ごとの舞うものの種類だけを定める。
+    //   snow=雪と雪だるま／newyear=年末年始（紙吹雪・鏡餅・門松・梅・金色の「先着順」）／
+    //   exam=受験期（小雪・絵馬・だるま・鉛筆・淡い金色）／sakura=桜／none=舞うものと添える絵なし（色は桜の版）
+    // 5月以降を月ごとの絵柄にする場合は、js/season.js の none の範囲を分けて名前を足し（例: 5月 若葉とこいのぼり・
+    // 6月 雨とあじさい・7月 七夕・8月 入道雲とひまわり・9月 月見・10月 紅葉・11月 いちょうの落ち葉）、
+    // ここに particles の種類を、css に .hero[data-season="…"] を足す。
     (function() {
         var HERO_SEASONS = {
-            snow:    { ranges: [[1201, 1225]], particles: 'snow' },
-            newyear: { ranges: [[1226, 1231], [101, 110]], particles: 'confetti' },
-            exam:    { ranges: [[111, 315]], particles: 'smallsnow' },
-            sakura:  { ranges: [[316, 430]], particles: 'sakura' },
-            none:    { ranges: [[501, 1130]], particles: null }
+            snow:    { particles: 'snow' },
+            newyear: { particles: 'confetti' },
+            exam:    { particles: 'smallsnow' },
+            sakura:  { particles: 'sakura' },
+            none:    { particles: null }
         };
         // 桜: [左(%), 幅(px), 高さ(px), 開始のずれ(s), 1回の長さ(s)]
         var SAKURA = [
@@ -1357,22 +1355,9 @@
         var fx = document.getElementById('heroFx');
         if (!hero || !fx) return;
 
-        function seasonOf(date) {
-            var md = (date.getMonth() + 1) * 100 + date.getDate();
-            for (var name in HERO_SEASONS) {
-                var r = HERO_SEASONS[name].ranges;
-                for (var i = 0; i < r.length; i++) {
-                    if (md >= r[i][0] && md <= r[i][1]) return name;
-                }
-            }
-            return 'none';
-        }
-
         function apply() {
-            var name = null;
-            var h = /^#season-(\w+)$/.exec(location.hash);
-            if (h && HERO_SEASONS[h[1]]) name = h[1];
-            if (!name) name = seasonOf(new Date());
+            var name = window.SwallowSeason ? window.SwallowSeason.current() : 'none';
+            if (!HERO_SEASONS[name]) name = 'none';
             hero.setAttribute('data-season', name);
 
             var kind = HERO_SEASONS[name].particles;
