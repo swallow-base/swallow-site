@@ -186,6 +186,13 @@
             object-fit: contain;
             object-position: center bottom;
         }
+        /* 白い地の上で、白い絵（雪だるま・鏡餅・絵馬の白い部分）の縁が消えないよう、淡い青灰色の細い縁を付ける */
+        .adm-art-snowman,
+        .adm-art-kagami,
+        .adm-art-ema {
+            filter: drop-shadow(1px 0 0 #b4c7e0) drop-shadow(-1px 0 0 #b4c7e0) drop-shadow(0 1px 0 #b4c7e0) drop-shadow(0 -1px 0 #b4c7e0);
+        }
+
         .adm-orn-flake, .adm-orn-ume, .adm-orn-pencil {
             object-fit: contain;
             object-position: center center;
@@ -657,7 +664,7 @@
             <img class="adm-art adm-art-l adm-art-kagami" src="images/season/kagami.png" alt="">
             <img class="adm-art adm-art-r adm-art-daruma" src="images/season/daruma.png" alt="">
             <img class="adm-art adm-art-l adm-art-ema" src="images/season/ema.png" alt="">
-            <h2 class="adm-lead-title adm-serif"><img src="images/sakura-flower.svg" alt="" class="adm-orn adm-orn-sakura"><img class="adm-orn adm-orn-flake" src="images/season/flake.png" alt=""><img class="adm-orn adm-orn-ume" src="images/season/ume.png" alt=""><img class="adm-orn adm-orn-pencil" src="images/season/pencil.png" alt=""><span>2027年度<span class="adm-pc-space"> </span><br class="adm-sp-br">新入塾生募集中</span><img src="images/sakura-flower.svg" alt="" class="adm-orn adm-orn-sakura"><img class="adm-orn adm-orn-flake" src="images/season/flake.png" alt=""><img class="adm-orn adm-orn-ume" src="images/season/ume.png" alt=""><img class="adm-orn adm-orn-pencil" src="images/season/pencil.png" alt=""></h2>
+            <h2 class="adm-lead-title adm-serif"><img src="images/sakura-flower.svg" alt="" class="adm-orn adm-orn-sakura"><img class="adm-orn adm-orn-flake" src="images/season/flake-blue.png" alt=""><img class="adm-orn adm-orn-ume" src="images/season/ume.png" alt=""><img class="adm-orn adm-orn-pencil" src="images/season/pencil.png" alt=""><span>2027年度<span class="adm-pc-space"> </span><br class="adm-sp-br">新入塾生募集中</span><img src="images/sakura-flower.svg" alt="" class="adm-orn adm-orn-sakura"><img class="adm-orn adm-orn-flake" src="images/season/flake-blue.png" alt=""><img class="adm-orn adm-orn-ume" src="images/season/ume.png" alt=""><img class="adm-orn adm-orn-pencil" src="images/season/pencil.png" alt=""></h2>
             <div class="adm-first adm-serif">先着順</div>
             <p class="adm-text">お席に限りがあります。<br class="adm-sp-br">定員に達した学年から締め切ります。</p>
             <a href="https://forms.gle/uSrhsoDvjEVomLoUA" target="_blank" rel="noopener" class="adm-cta">体験入会・お問い合わせ</a>
