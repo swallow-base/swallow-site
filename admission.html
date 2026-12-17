@@ -12,10 +12,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>新入塾生募集｜つばめ学習舎</title>
-    <meta name="description" content="つばめ学習舎の2027年度 新入塾生募集のご案内。新中学3年生から新高校3年生・既卒生を募集しています。応募枠は限られており、先着順です。飯田高校から徒歩1分、中高生のためのコーチング型学習塾。">
+    <meta name="description" content="つばめ学習舎の2027年度 新入塾生募集のご案内です。対象は新中学3年生〜新高校3年生・既卒生。定員になり次第、受付終了となります。飯田高校から徒歩1分、中高生のためのコーチング型学習塾。">
     <!-- OGP（SNSシェア用） -->
     <meta property="og:title" content="新入塾生募集｜つばめ学習舎">
-    <meta property="og:description" content="つばめ学習舎の2027年度 新入塾生募集のご案内。新中学3年生から新高校3年生・既卒生を募集しています。応募枠は限られており、先着順です。">
+    <meta property="og:description" content="つばめ学習舎の2027年度 新入塾生募集のご案内です。対象は新中学3年生〜新高校3年生・既卒生。定員になり次第、受付終了となります。">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://swallow-base.com/admission.html">
     <meta property="og:image" content="https://swallow-base.com/images/ogp-default.jpg">
@@ -26,7 +26,7 @@
     <link rel="apple-touch-icon" href="images/favicon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@600;700&family=Hammersmith+One&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@600;700&family=Zen+Old+Mincho:wght@600;700&family=Hammersmith+One&display=swap" rel="stylesheet">
     <!-- 共通CSS -->
     <link rel="stylesheet" href="css/style.css">
     <!-- ページ固有CSS -->
@@ -61,20 +61,37 @@
             display: none;
         }
 
+        /* フォームに直接飛ぶボタン。問い合わせページ（contact.html）の「お問い合わせフォーム」と同じ形 */
         .adm-cta {
             display: inline-block;
-            background: #E11D2F;
-            color: #ffffff;
+            background: #ffffff;
+            color: var(--accent);
+            border: 2px solid var(--accent);
+            padding: 12px 26px;
             text-decoration: none;
-            font-size: 15px;
-            font-weight: 700;
-            letter-spacing: 0.06em;
-            padding: 15px 36px;
-            border-radius: 30px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: bold;
+            transition: all 0.3s;
         }
 
         .adm-cta:hover {
-            opacity: 0.8;
+            background: var(--accent);
+            color: #ffffff;
+        }
+
+        /* 画面の下に常に出るボタンも、問い合わせページと同じ白地にする */
+        .floating-cta a {
+            background: #ffffff;
+            color: var(--accent);
+            border: 2px solid var(--accent);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .floating-cta a:hover {
+            background: var(--accent);
+            color: #ffffff;
         }
 
         .adm-inner {
@@ -246,6 +263,7 @@
 
         .adm-lead-title {
             margin: 0;
+            font-family: 'Zen Old Mincho', 'Noto Serif JP', 'Hiragino Mincho ProN', 'Yu Mincho', serif;
             display: flex;
             align-items: center;
             gap: 18px;
@@ -272,8 +290,55 @@
             white-space: nowrap;
         }
 
-        .adm-lead .adm-text {
-            margin-top: 16px;
+        /* 対象の行（「対象」は枠で囲んだ札） */
+        .adm-target {
+            margin-top: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 19px;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            color: #3b3633;
+        }
+
+        .adm-tag {
+            flex: none;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            padding: 3px 6px 3px 9px;
+            border: 1px solid var(--adm-first);
+            border-radius: 3px;
+            color: var(--adm-first);
+            line-height: 1.3;
+        }
+
+        .adm-close {
+            margin: 10px 0 0;
+            font-size: 14px;
+            letter-spacing: 0.1em;
+            color: var(--adm-first);
+            text-align: center;
+        }
+
+        @media (max-width: 767px) {
+            .adm-target {
+                margin-top: 18px;
+                gap: 8px;
+                font-size: 14.5px;
+                letter-spacing: 0.04em;
+            }
+
+            .adm-tag {
+                font-size: 11px;
+                padding: 2px 4px 2px 6px;
+            }
+
+            .adm-close {
+                margin-top: 8px;
+                font-size: 12.5px;
+            }
         }
 
         .adm-lead .adm-cta {
@@ -297,7 +362,7 @@
             margin-top: 36px;
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
-            row-gap: 14px;
+            gap: 12px;
         }
 
         .adm-grades-spacer {
@@ -329,11 +394,17 @@
             line-height: 1.2;
         }
 
+        /* 学年ごとの枠（白い角丸）。新しい学年は色付きの札 */
         .adm-grade {
             display: flex;
             flex-direction: column;
             align-items: center;
             gap: 4px;
+            background: #ffffff;
+            border: 1px solid #e6e1d6;
+            border-radius: 12px;
+            padding: 18px 6px 16px;
+            box-shadow: 0 2px 8px rgba(59, 54, 51, 0.06);
         }
 
         /* スマートフォン幅：2列×2段。括弧は高校1年生・2年生の段の上に掛ける */
@@ -351,14 +422,29 @@
         }
 
         .adm-grade-next {
-            font-size: 13px;
+            margin-top: 6px;
+            font-size: 12px;
             color: #5a524e;
             line-height: 1.4;
+            text-align: center;
+        }
+
+        .adm-grade-next::before {
+            content: "↓ ";
+            color: #a23f5c;
         }
 
         .adm-grade-next b {
-            color: #3b3633;
+            display: block;
+            margin-top: 6px;
+            padding: 4px 12px;
+            border-radius: 999px;
+            background: #fbe9ee;
+            color: #8f2f4c;
+            font-size: 13px;
             font-weight: 700;
+            letter-spacing: 0.04em;
+            white-space: nowrap;
         }
 
         .adm-others {
@@ -384,9 +470,30 @@
 
         /* ===== 集団授業について ===== */
         .adm-facts {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            row-gap: 24px;
+            max-width: 520px;
+            margin: 0 auto;
+            border-top: 1px solid #d8d8cc;
+        }
+
+        .adm-facts-row {
+            display: flex;
+            gap: 16px;
+            padding: 12px 4px;
+            border-bottom: 1px solid #d8d8cc;
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        .adm-facts-row dt {
+            flex: none;
+            width: 5.5em;
+            font-weight: 700;
+            color: #232951;
+        }
+
+        .adm-facts-row dd {
+            margin: 0;
+            color: #333333;
         }
 
         .adm-fact {
@@ -416,6 +523,76 @@
         .adm-facts-link {
             margin-top: 14px;
             font-weight: 700;
+        }
+
+        /* ===== 体験入会のご案内 ===== */
+        .adm-trial-list {
+            margin-top: 28px;
+        }
+
+        .adm-trial-list .adm-facts-row dt {
+            width: 9.5em;
+        }
+
+        @media (max-width: 767px) {
+            .adm-trial-list .adm-facts-row dt {
+                width: 7.5em;
+            }
+
+            .adm-trial-list .adm-facts-row dd {
+                font-size: 14px;
+            }
+
+            .adm-trial-list .adm-dt-sub {
+                font-size: 11px;
+                white-space: nowrap;
+            }
+        }
+
+        .adm-dt-sub {
+            display: block;
+            font-size: 12px;
+            font-weight: 400;
+            color: #5a524e;
+        }
+
+        .adm-trial-price {
+            max-width: 520px;
+            margin: 24px auto 0;
+            padding: 16px 20px;
+            border-radius: 10px;
+            background: #fbe9ee;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            justify-content: center;
+            column-gap: 16px;
+            row-gap: 4px;
+            color: #8f2f4c;
+        }
+
+        .adm-trial-price-label {
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .adm-trial-price-num {
+            font-size: 30px;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+        }
+
+        .adm-trial-price-num small {
+            font-size: 14px;
+            margin-left: 2px;
+        }
+
+        .adm-trial-note {
+            max-width: 520px;
+            margin: 12px auto 0;
+            font-size: 13px;
+            line-height: 1.8;
+            color: #5a524e;
         }
 
         /* ===== 入会までの流れ ===== */
@@ -506,6 +683,11 @@
                 display: inline;
             }
 
+            .adm-cta {
+                padding: 14px 30px;
+                font-size: 15px;
+            }
+
             .adm-lead[data-season="snow"] .adm-art-snowman,
             .adm-lead[data-season="newyear"] .adm-art-kadomatsu,
             .adm-lead[data-season="newyear"] .adm-art-kagami,
@@ -525,7 +707,7 @@
 
             .adm-grades {
                 grid-template-columns: repeat(4, minmax(0, 1fr));
-                row-gap: 4px;
+                gap: 16px;
             }
 
             .adm-grades-spacer {
@@ -568,6 +750,13 @@
                 top: 19px;
                 height: 1px;
                 background: #232951;
+            }
+        }
+
+        @media (min-width: 1200px) {
+            .adm-cta {
+                padding: 16px 34px;
+                font-size: 16px;
             }
         }
 
@@ -667,10 +856,10 @@
             <img class="adm-art adm-art-r adm-art-daruma" src="images/season/daruma.png" alt="">
             <img class="adm-art adm-art-l adm-art-ema" src="images/season/ema.png" alt="">
             <h2 class="adm-lead-title adm-serif"><img src="images/sakura-flower.svg" alt="" class="adm-orn adm-orn-sakura"><img class="adm-orn adm-orn-flake" src="images/season/flake-blue.png" alt=""><img class="adm-orn adm-orn-ume" src="images/season/ume.png" alt=""><img class="adm-orn adm-orn-pencil" src="images/season/pencil.png" alt=""><span>2027年度<span class="adm-pc-space"> </span><br class="adm-sp-br">新入塾生募集中</span><img src="images/sakura-flower.svg" alt="" class="adm-orn adm-orn-sakura"><img class="adm-orn adm-orn-flake" src="images/season/flake-blue.png" alt=""><img class="adm-orn adm-orn-ume" src="images/season/ume.png" alt=""><img class="adm-orn adm-orn-pencil" src="images/season/pencil.png" alt=""></h2>
-            <div class="adm-first adm-serif">先着順</div>
-            <p class="adm-text">お席に限りがあります。<br class="adm-sp-br">定員に達した学年から締め切ります。</p>
-            <a href="https://forms.gle/uSrhsoDvjEVomLoUA" target="_blank" rel="noopener" class="adm-cta">体験入会・お問い合わせ</a>
-            <p class="adm-lead-note">お問い合わせの時点で、<br class="adm-sp-br">入会を決めていなくて構いません。</p>
+            <div class="adm-target"><span class="adm-tag">対象</span><span>新中学3年生〜新高校3年生・既卒生</span></div>
+            <p class="adm-close">定員になり次第、受付終了となります。</p>
+            <a href="https://forms.gle/uSrhsoDvjEVomLoUA" target="_blank" rel="noopener" class="adm-cta">お問い合わせフォーム</a>
+            <p class="adm-lead-note">体験や入会の是非は、<br class="adm-sp-br">初回面談後などにご検討いただけます。</p>
         </div>
         <div class="adm-stripe"></div>
     </section>
@@ -679,10 +868,8 @@
     <section class="bg-cream adm-section">
         <div class="adm-inner">
             <h2 class="section-heading">募集している学年</h2>
-            <p class="adm-text">集団授業は2027年度に始まります。<br class="adm-sp-br">いまの学年でご覧ください。</p>
+            <p class="adm-text">新しい学年の授業は4月から始まります。<br>今年度中も、現在の学年の授業に<br class="adm-sp-br">ご参加いただけます（中学2年生を除く）。<br>少人数で授業を行うため、<br class="adm-sp-br">各学年とも定員があります。</p>
             <div class="adm-grades">
-                <div class="adm-grades-spacer"></div>
-                <div class="adm-bracket"><span>今年度も空きあり</span></div>
                 <div class="adm-grade adm-grade-1">
                     <div class="adm-grade-name adm-serif">中学2年生</div>
                     <div class="adm-grade-next">2027年度は <b>新中学3年生</b></div>
@@ -711,25 +898,14 @@
     <section class="bg-white adm-section">
         <div class="adm-inner">
             <h2 class="section-heading">集団授業について</h2>
-            <div class="adm-facts">
-                <div class="adm-fact">
-                    <div class="adm-fact-main">1回80分</div>
-                    <div class="adm-fact-sub">授業の長さ</div>
-                </div>
-                <div class="adm-fact">
-                    <div class="adm-fact-main">週1回</div>
-                    <div class="adm-fact-sub">1講座につき月4回</div>
-                </div>
-                <div class="adm-fact">
-                    <div class="adm-fact-main">最大8名程度</div>
-                    <div class="adm-fact-sub">1クラスの人数</div>
-                </div>
-                <div class="adm-fact">
-                    <div class="adm-fact-main">平日の夕方</div>
-                    <div class="adm-fact-sub">おもな開講の時間帯</div>
-                </div>
-            </div>
-            <p class="adm-text adm-facts-text">科目は、中学生が全科目、<br class="adm-sp-br">高校生が英語・数学・国語などです。<br>授業のほかに、<br class="adm-sp-br">コーチングとLINEでの質問が、<br class="adm-sp-br">全員の基本コースに含まれます。</p>
+            <dl class="adm-facts">
+                <div class="adm-facts-row"><dt>生徒数</dt><dd>最大8名程度</dd></div>
+                <div class="adm-facts-row"><dt>時間</dt><dd>1回80分</dd></div>
+                <div class="adm-facts-row"><dt>回数</dt><dd>1コマあたり月4回（週1回）</dd></div>
+                <div class="adm-facts-row"><dt>開催時刻</dt><dd>おもに平日夕方<br class="adm-sp-br">（一部土曜日日中もあり）</dd></div>
+                <div class="adm-facts-row"><dt>科目</dt><dd>中学生：全科目<br>高校生：英語、数学、国語 など</dd></div>
+            </dl>
+            <p class="adm-text adm-facts-text">コーチングとLINE質問（いつでもつばめ）は、<br class="adm-sp-br">全員共通の基本コースに含まれます。</p>
             <p class="adm-text adm-facts-link"><a href="course.html" class="adm-link">受講プランを見る</a></p>
         </div>
     </section>
@@ -742,35 +918,54 @@
                 <div class="adm-step">
                     <div class="adm-step-line"></div>
                     <div class="adm-step-num">1</div>
-                    <div class="adm-step-title">お問い合わせ</div>
-                    <p class="adm-step-text">フォームからお送りください。<br class="adm-sp-br">体験するかどうかは、<br class="adm-sp-br">まだ決めていなくて構いません。</p>
+                    <div class="adm-step-title">フォームご入力</div>
+                    <p class="adm-step-text">WEBフォームに必要事項を入力してお送りください。この時点で、体験入会するかどうかは未定で結構です。</p>
                 </div>
                 <div class="adm-step">
                     <div class="adm-step-line"></div>
                     <div class="adm-step-num">2</div>
                     <div class="adm-step-title">初回面談</div>
-                    <p class="adm-step-text">生徒・保護者・講師の三者で、<br class="adm-sp-br">学習の状況と目標を伺います。</p>
+                    <p class="adm-step-text">生徒・保護者・講師による三者面談です。塾の説明のほか、学習状況・目標・ご希望などを伺います。面談を通して、体験入会をご検討ください。</p>
                 </div>
                 <div class="adm-step">
                     <div class="adm-step-line"></div>
                     <div class="adm-step-num">3</div>
                     <div class="adm-step-title">体験入会</div>
-                    <p class="adm-step-text">授業4回と、コーチング・自習室・<br class="adm-sp-br">LINEでの質問を体験します。<br class="adm-sp-br"><span class="adm-nowrap">5,000円（税込）です。</span></p>
+                    <p class="adm-step-text">授業4回と、コーチング・LINE質問・自習室を、特別料金でご体験いただけます。</p>
                 </div>
                 <div class="adm-step">
                     <div class="adm-step-num">4</div>
                     <div class="adm-step-title">本入会のご判断</div>
-                    <p class="adm-step-text">体験のあとに、ご家族でご検討ください。<br class="adm-sp-br">無理な勧誘はいたしません。</p>
+                    <p class="adm-step-text">体験期間の終了後、もう一度三者面談を行います。ご家族で話し合い、本入会の可否や受講プランをご検討ください。無理な勧誘はいたしません。</p>
                 </div>
             </div>
-            <p class="adm-flow-note">先着順は、体験入会のお申し込みの順です。</p>
+        </div>
+    </section>
+
+    <!-- 体験入会のご案内（内容と料金は contact.html の「体験入会のご案内」と同じ。コーチングの時間は 2026-12 の実態に合わせ 5〜30分） -->
+    <section class="bg-white adm-section">
+        <div class="adm-inner">
+            <h2 class="section-heading">体験入会のご案内</h2>
+            <p class="adm-text">授業4回までの体験期間は、特別料金で<br class="adm-sp-br">以下のすべてをご体験いただけます。</p>
+            <dl class="adm-facts adm-trial-list">
+                <div class="adm-facts-row"><dt>学習指導<span class="adm-dt-sub">（集団または個別）</span></dt><dd>1回80分・全4回</dd></div>
+                <div class="adm-facts-row"><dt>コーチング</dt><dd>1回5〜30分・回数制限なし</dd></div>
+                <div class="adm-facts-row"><dt>自習室</dt><dd>回数制限なし</dd></div>
+                <div class="adm-facts-row"><dt>いつでもつばめ<span class="adm-dt-sub">（LINE質問サービス）</span></dt><dd>回数制限なし</dd></div>
+            </dl>
+            <div class="adm-trial-price">
+                <span class="adm-trial-price-label">体験期間限定・授業4回まで</span>
+                <span class="adm-trial-price-num">5,000<small>円（税込）</small></span>
+            </div>
+            <p class="adm-trial-note">※体験期間は、集団指導または個別指導の授業を合計4コマ受講する期間です。週1コマなら約1か月、週2コマなら約2週間で終わります。</p>
+            <p class="adm-trial-note">※既卒生の方は、体験入会の対象外です。詳しくは<a href="programs/ronin.html" class="adm-link">既卒生プラン</a>をご覧ください。</p>
         </div>
     </section>
 
     <!-- 最後の問い合わせ -->
-    <section class="bg-white adm-last">
-        <p class="adm-text">空きの状況は学年ごとに変わります。<br class="adm-sp-br">まずはお問い合わせください。</p>
-        <a href="https://forms.gle/uSrhsoDvjEVomLoUA" target="_blank" rel="noopener" class="adm-cta">体験入会・お問い合わせ</a>
+    <section class="bg-cream adm-last">
+        <p class="adm-text">空き状況や授業内容などは学年ごとに変わります。<br class="adm-sp-br">まずはお気軽にお問い合わせください。</p>
+        <a href="https://forms.gle/uSrhsoDvjEVomLoUA" target="_blank" rel="noopener" class="adm-cta">お問い合わせフォーム</a>
     </section>
 
     <!-- ========== 共通：フッター ========== -->
@@ -796,7 +991,7 @@
 
     <!-- ========== 共通：フローティングCTA ========== -->
     <div class="floating-cta">
-        <a href="https://forms.gle/uSrhsoDvjEVomLoUA" target="_blank" rel="noopener">体験入会・お問い合わせ</a>
+        <a href="https://forms.gle/uSrhsoDvjEVomLoUA" target="_blank" rel="noopener">お問い合わせフォームへ進む</a>
     </div>
 
     <!-- 共通JS -->

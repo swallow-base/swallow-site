@@ -66,7 +66,7 @@
     <link rel="apple-touch-icon" href="images/favicon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@600;700&family=Hammersmith+One&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@600;700&family=Zen+Old+Mincho:wght@600;700&family=Hammersmith+One&display=swap" rel="stylesheet">
     <!-- 共通CSS -->
     <link rel="stylesheet" href="css/style.css">
     <!-- ページ固有CSS -->
@@ -84,11 +84,11 @@
             color: #ffffff;
             padding: 0;
             text-align: center;
-            /* 固定ヘッダーの高さ（スマートフォン 60px・768px以上 74px）に合わせ、
-               区画の高さ全体（450px / 470px）が見えるようにする */
+            /* 固定ヘッダーの高さ（スマートフォン 60px・768px以上 74px）に合わせる。
+               区画の高さは中身で決まる（上下の余白 40px をそろえる）。 */
             margin-top: 60px;
             position: relative;
-            height: 450px;
+            padding: 40px 16px;
             overflow: hidden;
         }
 
@@ -221,13 +221,22 @@
         .hero-r3 { animation: hero-rise 0.9s 1.2s both; }
         .hero-r4 { animation: hero-rise 0.9s 1.7s both; }
 
+        /* ロゴは中央の上。区画の上下の余白（40px）は .hero の padding でそろえる */
         .hero-logo {
-            position: absolute;
-            left: 40px;
-            top: 18px;
-            width: 150px;
-            height: 107px;
+            position: relative;
+            display: block;
+            margin: 0 auto;
+            width: 120px;
+            height: 86px;
             z-index: 2;
+        }
+
+        /* パソコンの幅（768px〜）ではロゴを一回り大きくする（120px → 150px） */
+        @media (min-width: 768px) {
+            .hero-logo {
+                width: 150px;
+                height: 108px;
+            }
         }
 
                 /* 時期の絵（画像）: 枠の中に縦横比を保って収め、地面に立つ絵は下端をそろえる */
@@ -244,10 +253,10 @@
         .hero-snowman {
             display: none;
             position: absolute;
-            right: 86px;
+            right: clamp(10px, calc(-23.3px + 8.54vw), 86px);
             bottom: -4px;
-            width: 104px;
-            height: 130px;
+            width: clamp(52px, calc(29.2px + 5.84vw), 104px);
+            height: clamp(65px, calc(36.5px + 7.3vw), 130px);
             z-index: 1;
         }
 
@@ -263,17 +272,17 @@
         }
 
         .hero-art-r {
-            right: 80px;
+            right: clamp(8px, calc(-23.6px + 8.09vw), 80px);
             bottom: -4px;
-            width: 100px;
-            height: 138px;
+            width: clamp(46px, calc(22.3px + 6.07vw), 100px);
+            height: clamp(64px, calc(31.6px + 8.31vw), 138px);
         }
 
         .hero-art-l {
-            left: 80px;
+            left: clamp(8px, calc(-23.6px + 8.09vw), 80px);
             bottom: -2px;
-            width: 112px;
-            height: 104px;
+            width: clamp(54px, calc(28.6px + 6.52vw), 112px);
+            height: clamp(50px, calc(26.3px + 6.07vw), 104px);
         }
 
         .hero[data-season="newyear"] .hero-art-kadomatsu,
@@ -283,14 +292,15 @@
             display: block;
         }
 
+        /* 文字の大きさは、画面の幅 390px〜1280px のあいだで切れ目なく伸び縮みする
+           （390px で最小・1280px で最大。その外は最小・最大のまま） */
         .hero-main {
-            position: absolute;
-            inset: 0;
+            position: relative;
             z-index: 2;
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: center;
+            margin-top: clamp(28px, calc(23.6px + 1.12vw), 38px);
             line-height: normal;
         }
 
@@ -298,9 +308,9 @@
             display: flex;
             align-items: center;
             gap: 12px;
-            font-family: 'Noto Serif JP', 'Hiragino Mincho ProN', 'Yu Mincho', serif;
+            font-family: 'Zen Old Mincho', 'Noto Serif JP', 'Hiragino Mincho ProN', 'Yu Mincho', serif;
             font-weight: 600;
-            font-size: 24px;
+            font-size: clamp(17px, calc(13.9px + 0.79vw), 24px);
             letter-spacing: 0.2em;
             color: #ffffff;
         }
@@ -314,8 +324,8 @@
         }
 
         .hero-orn-sakura {
-            width: 22px;
-            height: 21px;
+            width: 0.92em;
+            height: 0.88em;
         }
 
         .hero-orn-flake,
@@ -333,10 +343,10 @@
         }
 
         .hero-title {
-            margin: 9px 0 0;
-            font-family: 'Noto Serif JP', 'Hiragino Mincho ProN', 'Yu Mincho', serif;
+            margin: 0.13em 0 0;
+            font-family: 'Zen Old Mincho', 'Noto Serif JP', 'Hiragino Mincho ProN', 'Yu Mincho', serif;
             font-weight: 700;
-            font-size: 72px;
+            font-size: clamp(40px, calc(26px + 3.6vw), 72px);
             letter-spacing: 0.14em;
             line-height: 1.25;
             color: #ffffff;
@@ -367,14 +377,38 @@
         }
 
         .hero-target {
-            margin-top: 12px;
-            font-size: 15px;
-            letter-spacing: 0.08em;
+            margin-top: clamp(24px, calc(17.4px + 1.69vw), 39px);
+            display: flex;
+            align-items: center;
+            gap: clamp(8px, calc(6.2px + 0.45vw), 12px);
+            font-size: clamp(14.5px, calc(12.1px + 0.62vw), 20px);
+            font-weight: 700;
+            letter-spacing: clamp(0.04em, calc(0.022em + 0.0045vw), 0.08em);
             color: #ffffff;
         }
 
+        /* 「対象」の札 */
+        .hero-tag {
+            flex: none;
+            font-size: clamp(11px, calc(10.1px + 0.22vw), 13px);
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            padding: 0.22em 0.45em 0.22em 0.68em;
+            border: 1px solid var(--hero-accent);
+            border-radius: 3px;
+            color: var(--hero-accent);
+            line-height: 1.3;
+        }
+
+        .hero-close {
+            margin-top: clamp(14px, calc(11.4px + 0.67vw), 20px);
+            font-size: clamp(12.5px, calc(11.8px + 0.17vw), 14px);
+            letter-spacing: 0.1em;
+            color: var(--hero-accent);
+        }
+
         .hero-buttons {
-            margin-top: 30px;
+            margin-top: clamp(26px, calc(20.7px + 1.35vw), 38px);
             display: flex;
             gap: 14px;
             flex-wrap: wrap;
@@ -407,62 +441,6 @@
 
         /* スマートフォン幅（試作品 390px） */
         @media (max-width: 767px) {
-            .hero {
-                height: 470px;
-            }
-
-            .hero-logo {
-                left: 50%;
-                margin-left: -60px;
-                top: 14px;
-                width: 120px;
-                height: 86px;
-            }
-
-            .hero-snowman {
-                right: 10px;
-                bottom: -3px;
-                width: 52px;
-                height: 65px;
-            }
-
-            .hero-main {
-                inset: auto;
-                left: 0;
-                right: 0;
-                top: 96px;
-                bottom: 0;
-                padding: 0 16px;
-            }
-
-            .hero-year {
-                font-size: 17px;
-            }
-
-            .hero-art-r {
-                right: 8px;
-                bottom: -3px;
-                width: 46px;
-                height: 64px;
-            }
-
-            .hero-art-l {
-                left: 8px;
-                bottom: -2px;
-                width: 54px;
-                height: 50px;
-            }
-
-            .hero-orn-sakura {
-                width: 15px;
-                height: 14px;
-            }
-
-            .hero-title {
-                margin-top: 5px;
-                font-size: 40px;
-            }
-
             .hero-first {
                 margin-top: 12px;
                 gap: 14px;
@@ -476,13 +454,6 @@
                 font-size: 23px;
             }
 
-            .hero-target {
-                font-size: 13px;
-            }
-
-            .hero-buttons {
-                margin-top: 17px;
-            }
         }
 
         /* 端末の「動きを減らす」設定：文字は動かさず、舞うもの（桜・雪）は出さない */
@@ -1240,12 +1211,8 @@
                 <img class="hero-orn-flake" src="images/season/flake.png" alt="">
             </div>
             <h2 class="hero-title hero-r2">新入塾生募集中</h2>
-            <div class="hero-first hero-r3">
-                <div class="hero-first-line"></div>
-                <div class="hero-first-text">先着順</div>
-                <div class="hero-first-line"></div>
-            </div>
-            <div class="hero-target hero-r3">新中学3年生から新高校3年生・既卒生</div>
+            <div class="hero-target hero-r3"><span class="hero-tag">対象</span><span>新中学3年生〜新高校3年生・既卒生</span></div>
+            <div class="hero-close hero-r3">定員になり次第、受付終了となります。</div>
             <div class="hero-buttons hero-r4">
                 <a href="admission.html" class="hero-btn hero-btn-white">募集の詳細を見る</a>
                 <a href="contact.html" class="hero-btn hero-btn-red">体験入会・お問い合わせ</a>
